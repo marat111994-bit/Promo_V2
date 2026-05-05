@@ -13,7 +13,7 @@ const truckOptions = [
   "Другой / Самодел",
 ];
 
-type Intent = "requests" | "savings" | "protection" | "premium";
+type Intent = "requests" | "smartlogistics" | "savings" | "protection" | "premium";
 
 export default function LeadForm() {
   const [name, setName] = useState("");
@@ -98,19 +98,19 @@ export default function LeadForm() {
           </div>
           <h2 className="mt-6 text-2xl font-bold">Ты в списке первых!</h2>
           <p className="mt-3 text-muted">
-            Как только запустимся — ты первым получишь бесплатный доступ. 
-            За неделю до публичного запуска.
+            Приложение будет анонсировано скоро. За неделю до старта пришлём письмо с инструкцией по входу. 
+            Следи за почтой — анонс уже близко.
           </p>
           <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-4">
             <p className="text-sm text-orange-700 font-medium">
               Расскажи коллегам — чем больше нас с самого старта, 
-              тем выгоднее условия у поставщиков.
+              тем выгоднее условия у поставщиков и больше обратных грузов.
             </p>
           </div>
           <button
             onClick={() => {
               const text =
-                "Ребят, скоро запускается Kronos — заявки на самосвалы из всех источников бесплатно + AI-помощник + корпзакупки. Вступаем вместе: " +
+                "Ребят, скоро запускается Kronos — объединение перевозчиков: прямые заявки без посредников + умная логистика с обратными рейсами + корпзакупки. Записываемся в список первых: " +
                 window.location.href;
               window.open(
                 `https://t.me/share/url?url=${encodeURIComponent(
@@ -138,19 +138,19 @@ export default function LeadForm() {
           transition={{ duration: 0.7 }}
           className="text-center"
         >
-          <span className="inline-block rounded-full bg-green-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-green-600 mb-4">
-            Бесплатный доступ
+          <span className="inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-orange-600 mb-4">
+            Запуск: лето 2026 · Москва и МО
           </span>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Забронировать{" "}
+            Записаться в список{" "}
             <span className="bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
-              бесплатный доступ
+              первых участников
             </span>
-            {" "}к запуску
           </h2>
           <p className="mx-auto mt-4 max-w-md text-muted">
-            Базовый функционал — навсегда бесплатно. Премиум — с расширенными возможностями. 
-            Оставь контакты — получишь доступ за неделю до запуска. Лето 2026, Москва и МО.
+            Собираем ранних пользователей. Летом 2026 запускаем в Москве и Московской области. 
+            Оставь номер — пришлём доступ в первых рядах, как только платформа откроется. 
+            Базовый функционал — бесплатно.
           </p>
         </motion.div>
 
@@ -200,7 +200,7 @@ export default function LeadForm() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium">Что интересует?</label>
+            <label className="block text-sm font-medium">Что важнее всего?</label>
             <div className="mt-3 space-y-3">
               <label className="group flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card p-4 transition-all hover:border-orange-300 has-[:checked]:border-orange-500 has-[:checked]:bg-orange-50 has-[:checked]:shadow-sm">
                 <input
@@ -211,10 +211,27 @@ export default function LeadForm() {
                 />
                 <div>
                   <span className="font-semibold group-hover:text-orange-700 transition-colors">
-                    🔥 Получать все заявки рынка — бесплатно
+                    🔥 Прямые заявки без диспетчерской дельты
                   </span>
                   <p className="mt-1 text-xs text-muted">
-                    Агрегированные заявки из Telegram, Авито и сайтов по Москве и МО
+                    Сквозные заявки от заказчика напрямую — без посредников и скрытых комиссий
+                  </p>
+                </div>
+              </label>
+
+              <label className="group flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-card p-4 transition-all hover:border-orange-300 has-[:checked]:border-orange-500 has-[:checked]:bg-orange-50 has-[:checked]:shadow-sm">
+                <input
+                  type="checkbox"
+                  checked={intents.includes("smartlogistics")}
+                  onChange={() => toggleIntent("smartlogistics")}
+                  className="mt-0.5 h-5 w-5 accent-orange-500"
+                />
+                <div>
+                  <span className="font-semibold group-hover:text-orange-700 transition-colors">
+                    🚛 Умная логистика — обратные рейсы с грузом
+                  </span>
+                  <p className="mt-1 text-xs text-muted">
+                    Не ехать пустым обратно. Платформа найдёт груз на возврат — зарабатывай в обе стороны
                   </p>
                 </div>
               </label>
@@ -245,10 +262,10 @@ export default function LeadForm() {
                 />
                 <div>
                   <span className="font-semibold group-hover:text-orange-700 transition-colors">
-                    🛡️ Защититься от неплательщиков
+                    🛡️ Работать с проверенными заказчиками
                   </span>
                   <p className="mt-1 text-xs text-muted">
-                    Комментарии перевозчиков и рейтинги заказчиков
+                    Комментарии перевозчиков и рейтинги заказчиков — уходи от неплательщиков
                   </p>
                 </div>
               </label>
@@ -262,7 +279,7 @@ export default function LeadForm() {
                 />
                 <div>
                   <span className="font-semibold text-orange-800 group-hover:text-orange-900 transition-colors">
-                    ⭐ Хочу премиум-доступ — AI-ассистент, приоритет на заявках, расширенная аналитика
+                    ⭐ Премиум — AI-ассистент, приоритет на заявках, расширенная аналитика
                   </span>
                   <p className="mt-1 text-xs text-orange-700">
                     Все функции базового тарифа + персональный AI по парку, приоритетный доступ к новым заявкам, детальная аналитика доходности. От 1 000 ₽/мес.
@@ -284,14 +301,15 @@ export default function LeadForm() {
             className="group relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-orange-500/25 transition-all hover:shadow-xl hover:shadow-orange-500/40 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
           >
             <span className="relative z-10">
-              {status === "loading" ? "Отправляем..." : "Забронировать бесплатный доступ"}
+              {status === "loading" ? "Отправляем..." : "Записаться в список первых"}
             </span>
             <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
           </button>
 
           <p className="text-center text-xs text-muted">
-            Нажимая кнопку, ты соглашаешься с политикой конфиденциальности. 
-            Базовый доступ — бесплатно навсегда. Премиум — от 1 000 ₽/мес.
+            Нажимая кнопку, ты записываешься в список ожидания первых участников. 
+            Базовый доступ — бесплатно навсегда. Премиум — от 1 000 ₽/мес. 
+            Приложение будет анонсировано скоро.
           </p>
         </motion.form>
       </div>

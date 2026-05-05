@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const marqueeLine1 = "ЗАЯВКИ • ГРУНТ • ЩЕБЕНЬ • ШЛАМ • ПЕСОК • ТОПЛИВО • ЗАПЧАСТИ • МАРШРУТЫ • ЮРПОМОЩЬ • КОРПЗАКУПКИ • ";
-const marqueeLine2 = "КАМАЗ • SCANIA • MAN • VOLVO • SHACMAN • FAW • САМОСВАЛ • РЕЙС • ЦЕПОЧКА • AI • ";
+const marqueeLine1 = "ЗАЯВКИ • ГРУНТ • ЩЕБЕНЬ • ШЛАМ • ПЕСОК • ОБРАТНЫЕ РЕЙСЫ • УМНАЯ ЛОГИСТИКА • КОРПЗАКУПКИ • ";
+const marqueeLine2 = "КАМАЗ • SCANIA • MAN • VOLVO • SHACMAN • FAW • САМОСВАЛ • ПРЯМЫЕ ЗАЯВКИ • БЕЗ ПОСРЕДНИКОВ • ";
 
 function Particles() {
   const [particles, setParticles] = useState<{ id: number; left: number; delay: number; duration: number; size: number }[]>([]);
@@ -73,7 +73,7 @@ export default function HeroSection() {
       {/* Floating particles */}
       <Particles />
 
-      {/* Marquee lines behind text — ВИДНЕЕ */}
+      {/* Marquee lines behind text */}
       <div className="absolute inset-0 flex flex-col justify-center overflow-hidden pointer-events-none opacity-[0.18]">
         <div className="whitespace-nowrap animate-marquee-left text-6xl sm:text-8xl font-black tracking-tighter text-orange-500/60 leading-[1.2]">
           {marqueeLine1.repeat(4)}
@@ -104,14 +104,14 @@ export default function HeroSection() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-orange-500" />
           </span>
-          Базовый доступ — бесплатно. Премиум — от 1 000 ₽/мес.
+          Приоритетный список первых · Уже 500+ владельцев · Запуск лето 2026
         </motion.div>
 
         {/* Headline */}
-        <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl md:text-7xl">
-          <span className="block text-zinc-100">Все заявки рынка — в одном приложении.</span>
+        <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
+          <span className="block text-zinc-100">Объединение перевозчиков, где заявки идут напрямую — без наценки посредника,</span>
           <span className="mt-3 block bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 bg-clip-text text-transparent animate-text-shine">
-            Забирай лучшие, пока конкуренты листают Telegram.
+            а техника зарабатывает и туда, и обратно
           </span>
         </h1>
 
@@ -120,11 +120,11 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.8 }}
-          className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-zinc-400 sm:text-xl"
+          className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-zinc-400 sm:text-xl"
         >
-          <strong className="text-zinc-200">Kronos</strong> собирает заявки с Telegram, Авито и сайтов в одну ленту. 
-          AI-ассистент знает твой парк, корпоративные закупки снижают затраты. 
-          Базовый доступ — навсегда бесплатно. Премиум — с расширенными возможностями.
+          Мы создаём сообщество, в котором крупные заказы, оптовые цены и загруженные обратные рейсы — это стандарт. 
+          Заказчик работает с перевозчиком напрямую: никаких посредников и скрытых комиссий. 
+          Сейчас формируем приоритетный список участников для запуска платформы летом 2026 в Москве и Московской области.
         </motion.p>
 
         {/* Stats row */}
@@ -135,18 +135,18 @@ export default function HeroSection() {
           className="mt-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10"
         >
           <div className="text-center">
-            <div className="text-2xl font-bold text-orange-400">+2 часа в день</div>
-            <div className="text-sm text-zinc-500">Экономия на поиске заявок</div>
+            <div className="text-2xl font-bold text-orange-400">0% комиссии</div>
+            <div className="text-sm text-zinc-500 max-w-[220px]">Прямые заявки от заказчика — без диспетчерской дельты</div>
           </div>
           <div className="hidden sm:block h-10 w-px bg-zinc-700" />
           <div className="text-center">
-            <div className="text-2xl font-bold text-orange-400">Закрытые цены</div>
-            <div className="text-sm text-zinc-500">На топливо и запчасти</div>
+            <div className="text-2xl font-bold text-orange-400">Обратные рейсы</div>
+            <div className="text-sm text-zinc-500 max-w-[220px]">Умная логистика — груз на возврате вместо холостого пробега</div>
           </div>
           <div className="hidden sm:block h-10 w-px bg-zinc-700" />
           <div className="text-center">
             <div className="text-2xl font-bold text-green-400">Бесплатно</div>
-            <div className="text-sm text-zinc-500">Базовый доступ</div>
+            <div className="text-sm text-zinc-500 max-w-[220px]">Базовый доступ без ограничений и скрытых платежей</div>
           </div>
         </motion.div>
 
@@ -161,14 +161,14 @@ export default function HeroSection() {
             href="#form"
             className="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-orange-500/25 transition-all hover:shadow-xl hover:shadow-orange-500/40 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 focus:ring-offset-zinc-900"
           >
-            <span className="relative z-10">Получить бесплатный доступ</span>
+            <span className="relative z-10">Записаться в список первых</span>
             <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
           </a>
           <a
             href="#form"
             className="inline-flex items-center justify-center rounded-xl border-2 border-zinc-600 px-8 py-4 text-base font-semibold text-white transition-all hover:border-orange-500 hover:text-orange-400 hover:scale-105"
           >
-            Как работает Kronos — 2 минуты
+            Как это работает
           </a>
         </motion.div>
       </motion.div>
